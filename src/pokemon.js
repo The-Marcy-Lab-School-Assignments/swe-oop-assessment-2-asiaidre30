@@ -1,54 +1,50 @@
 class Pokemon {
-    static allPokemon = [];
+  static allPokemon = [];
 
-    #health = 100;
-    #level = 1;
+  #health = 100;
 
-    constructor(name, type) {
-        this.name = name;
-        this.type = type;
+  #level = 1;
 
-        Pokemon.allPokemon.push(this);
-    }
+  constructor(name, type) {
+    this.name = name;
+    this.type = type;
 
-    //Getters
-    get health() {
-        return this.#health;
-    }
+    Pokemon.allPokemon.push(this);
+  }
 
-    get level() {
-        return this.#level;
-    }
+  // Getters
+  get health() {
+    return this.#health;
+  }
 
-    levelUp() {
-        this.#level += 1;
-        this.#health += 10;
-        console.log(`${this.name} leveled up to level ${this.#level}!`);
-    }
+  get level() {
+    return this.#level;
+  }
 
-    isFainted() {
-        return this.#health <= 0;
-    }
+  levelUp() {
+    this.#level += 1;
+    this.#health += 10;
+    console.log(`${this.name} leveled up to level ${this.#level}!`);
+  }
 
-    attack(targetPokemon) {
-        const damage = 10 * this.#level;
-        targetPokemon.#health -= damage;
+  isFainted() {
+    return this.#health <= 0;
+  }
 
-        console.log(`${this.name} attacked {targetPokemon.name}!`);
-    }
+  attack(targetPokemon) {
+    const damage = 10 * this.#level;
+    targetPokemon.#health -= damage;
 
-    static getTotalPokemon() {
-        return Pokemon.allPokemon.length;
-    }
+    console.log(`${this.name} attacked {targetPokemon.name}!`);
+  }
 
-    static findByName(name) {
-        return Pokemon.allPokemon.find(p => p.name === name);
-    }
+  static getTotalPokemon() {
+    return Pokemon.allPokemon.length;
+  }
 
-
-
-
-
+  static findByName(name) {
+    return Pokemon.allPokemon.find((p) => p.name === name);
+  }
 }
 
 // TEST YOUR CODE HERE

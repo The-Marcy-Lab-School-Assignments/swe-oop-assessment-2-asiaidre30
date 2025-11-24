@@ -1,5 +1,6 @@
 class BankAccount {
   static #totalNumberOfAccounts = 0;
+
   #balance = 0;
 
   constructor(accountNumber, ownerName) {
@@ -60,12 +61,12 @@ class Bank {
 // TEST YOUR CODE HERE
 
 // Create a Bank instance
-const myBank = new Bank("First National");
+const myBank = new Bank('First National');
 console.log(myBank); // Bank { name: "First National" }
 
 // Create BankAccount instances
-const account1 = new BankAccount("001", "Alice");
-const account2 = new BankAccount("002", "Bob");
+const account1 = new BankAccount('001', 'Alice');
+const account2 = new BankAccount('002', 'Bob');
 console.log(account1); // BankAccount { accountNumber: "001", ownerName: "Alice" }
 console.log(account2); // BankAccount { accountNumber: "002", ownerName: "Bob" }
 
@@ -73,7 +74,7 @@ console.log(account2); // BankAccount { accountNumber: "002", ownerName: "Bob" }
 myBank.addAccount(account1);
 myBank.addAccount(account2);
 console.log(myBank.accounts);
-/* 
+/*
 [
   BankAccount { accountNumber: "001", ownerName: "Alice" },
   BankAccount { accountNumber: "002", ownerName: "Bob" }
@@ -87,8 +88,6 @@ console.log(account2.deposit(250)); // Deposited $250. New Balance: 250
 
 // Check total balance of the bank
 console.log(myBank.getTotalBalance()); // 300
-
-
 
 // DO NOT REMOVE
 module.exports = { BankAccount, Bank };
